@@ -12,6 +12,7 @@ const paraConteudo = (item) => ({
   concluido: Boolean(item.concluido),
   // vinculado ao usuário (já abriu o conteúdo) mas ainda não concluiu
   iniciado: Boolean(item.iniciado) || Boolean(item.concluido),
+  qtdeAnexos: Number(item.qtde_anexos) || (item.anexos?.length ?? 0),
   anexos: (item.anexos ?? []).map((a) => ({ id: a.id_anexo, nome: a.nome_anexo, url: a.endereco_url }))
 })
 

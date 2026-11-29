@@ -185,9 +185,10 @@ onMounted(async () => {
             {{ conteudo.descricao }}
           </div>
 
-          <section v-if="conteudo.anexos?.length" class="anexos" aria-labelledby="titulo-anexos">
+          <section class="anexos" aria-labelledby="titulo-anexos">
             <h3 id="titulo-anexos">Anexos</h3>
-            <ul>
+            <p v-if="!conteudo.anexos?.length" class="sem-anexo">Este conteúdo não tem anexos.</p>
+            <ul v-else>
               <li v-for="anexo in conteudo.anexos" :key="anexo.id">
                 <a :href="anexo.url" target="_blank" rel="noopener noreferrer" download>
                   <Icone nome="seta" :tamanho="14" />
@@ -434,6 +435,7 @@ onMounted(async () => {
   }
 }
 .anexos { display: grid; gap: 8px; }
+.sem-anexo { margin: 0; font-size: 13px; color: var(--texto-suave); }
 .anexos h3 { margin: 0; font-size: 15px; }
 .anexos ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .anexos a {

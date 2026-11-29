@@ -152,6 +152,8 @@ onMounted(async () => {
           <div class="meta">
             <span>{{ c.minutos }} min leitura</span>
 
+            <span v-if="c.qtdeAnexos" class="xp">📎 {{ c.qtdeAnexos }} {{ c.qtdeAnexos === 1 ? 'anexo' : 'anexos' }}</span>
+
             <span class="xp">
               <Icone nome="estrela" :tamanho="13" preenchido />
               {{ c.xp }} XP
