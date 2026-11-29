@@ -87,6 +87,8 @@ function normalizar(linha) {
     progresso: Math.min(100, Math.max(0, Number(linha.progresso) || 0)),
     participando: status === 'EM_ANDAMENTO',
     concluido: status === 'CONCLUIDO',
+    // coletivo: o usuário já fez a parte dele, mas a meta do grupo ainda não foi batida (sem recompensa ainda)
+    aguardando: status === 'EM_ANDAMENTO' && Number(linha.progresso) >= 100,
   }
 }
 
@@ -95,6 +97,7 @@ function aplicarSituacao(desafio, status) {
   desafio.status = status
   desafio.participando = status === 'EM_ANDAMENTO'
   desafio.concluido = status === 'CONCLUIDO'
+  desafio.aguardando = false
   desafio.progresso = status === 'CONCLUIDO' ? 100 : 0
 }
 
@@ -166,6 +169,15 @@ export async function abandonar(desafio) {
 // Marca o desafio como cumprido. A API paga as Moedas Verdes; devolve quantas foram.
 export async function concluirDesafio(desafio) {
   const dados = await apiEnviar('PUT', `/usuarioDesafio/${desafio.idUsuarioDesafio}`, { status: 'CONCLUIDO' })
+  // Coletivo sem a meta batida: continua em andamento, 100% da parte dele, sem moedas
+  if (dados.response.aguardando) {
+    aplicarSituacao(desafio, 'EM_ANDAMENTO')
+    desafio.progresso = 100
+    desafio.aguardando = true
+    desafio.terminaram = Number(dados.response.terminaram) || 0
+    desafio.metaGrupo = Number(dados.response.meta) || null
+    return 0
+  }
   aplicarSituacao(desafio, 'CONCLUIDO')
   const ganhas = Number(dados.response.coins_ganhos) || 0
   usuario.mc += ganhas // atualiza o saldo mostrado na barra do topo

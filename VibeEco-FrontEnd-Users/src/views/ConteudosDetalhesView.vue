@@ -185,6 +185,18 @@ onMounted(async () => {
             {{ conteudo.descricao }}
           </div>
 
+          <section v-if="conteudo.anexos?.length" class="anexos" aria-labelledby="titulo-anexos">
+            <h3 id="titulo-anexos">Anexos</h3>
+            <ul>
+              <li v-for="anexo in conteudo.anexos" :key="anexo.id">
+                <a :href="anexo.url" target="_blank" rel="noopener noreferrer" download>
+                  <Icone nome="seta" :tamanho="14" />
+                  {{ anexo.nome }}
+                </a>
+              </li>
+            </ul>
+          </section>
+
           <div
             v-if="conteudo.concluido"
             class="sucesso"
@@ -421,4 +433,20 @@ onMounted(async () => {
     transition: none;
   }
 }
+.anexos { display: grid; gap: 8px; }
+.anexos h3 { margin: 0; font-size: 15px; }
+.anexos ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.anexos a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.anexos a:hover { background: #f0fdf4; }
 </style>
