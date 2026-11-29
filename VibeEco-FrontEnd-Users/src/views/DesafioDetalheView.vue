@@ -153,15 +153,23 @@ function concluirDesafio() {
           </svg>
           <div class="anel-texto">
             <strong>{{ progresso }}%</strong>
-            <span>{{ terminou ? 'Concluído' : desafio.participando ? 'Em andamento' : 'Pendente' }}</span>
+            <span>{{ terminou ? 'Concluído' : desafio.aguardando ? 'Aguardando' : desafio.participando ? 'Em andamento' : 'Pendente' }}</span>
           </div>
         </div>
       </header>
 
       <section class="tarefas entrada" :style="{ '--i': 2 }" aria-labelledby="titulo-tarefas">
         <div class="tarefas-topo" style="justify-content: center; text-align: center; margin-bottom: 8px;">
-          <h3 id="titulo-tarefas">Você cumpriu este desafio?</h3>
+          <h3 id="titulo-tarefas">{{ desafio.aguardando ? 'Aguardando os demais' : 'Você cumpriu este desafio?' }}</h3>
         </div>
+
+        <Transition name="aviso">
+          <p v-if="desafio.aguardando && !terminou" class="aviso" style="text-align: center;" role="status">
+            Você já fez a sua parte! A recompensa de {{ desafio.mc }} MC sai quando
+            {{ desafio.metaGrupo || desafio.meta ? `a meta do grupo (${desafio.metaGrupo || desafio.meta} pessoas)` : 'todos os participantes' }}
+            concluírem o desafio.
+          </p>
+        </Transition>
 
         <Transition name="aviso">
           <p v-if="!desafio.participando && !terminou" class="aviso" style="text-align: center;">
@@ -178,7 +186,7 @@ function concluirDesafio() {
           </div>
         </Transition>
 
-        <div v-if="desafio.participando && !terminou" class="acao" style="margin-top: 8px;">
+        <div v-if="desafio.participando && !terminou && !desafio.aguardando" class="acao" style="margin-top: 8px;">
           <button type="button" class="botao" :disabled="enviando" @click="concluirDesafio">
             {{ enviando ? 'Salvando...' : 'Sim, cumpri o desafio' }}
           </button>

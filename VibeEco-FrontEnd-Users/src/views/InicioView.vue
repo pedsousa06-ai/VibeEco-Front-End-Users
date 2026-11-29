@@ -18,8 +18,6 @@ async function carregarTela() {
   try {
     const dadosApi = await carregarTelaInicial()
 
-    console.log(dadosApi.conteudos_recomendados)
-
     dados.value = dadosApi
   } catch (e) {
     erro.value = 'Não foi possível carregar a tela inicial. Tente novamente.'
@@ -120,7 +118,9 @@ const conteudos = computed(() => {
       categoria: c.categoria || 'Geral',
       xp: c.qtde_xp ?? 0,
       leitura: c.duracao_leitura ? `${c.duracao_leitura} min de leitura` : '',
+      img: c.img || '',
       concluido: Boolean(c.concluido),
+      iniciado: Boolean(c.iniciado),
     }))
 })
 
@@ -271,9 +271,11 @@ function classeDificuldade(texto) {
             <p v-if="!conteudos.length" class="vazio">Nenhum conteúdo recomendado por enquanto.</p>
             <div class="conteudos">
               <RouterLink v-for="(conteudo, i) in conteudos" :key="conteudo.id" :to="`/conteudos/${conteudo.id}`" class="card conteudo entrada" :style="{ '--i': i + 6 }">
+                <div v-if="conteudo.img" class="conteudo-capa" :style="{ backgroundImage: `url(&quot;${conteudo.img}&quot;)` }" role="img" :aria-label="conteudo.titulo"></div>
                 <div class="conteudo-topo">
                   <span v-if="conteudo.categoria !== 'Geral'" class="tag">{{ conteudo.categoria }}</span>
                   <span v-if="conteudo.concluido" class="concluido"><Icone nome="check" :tamanho="14" />Concluído</span>
+                  <span v-else-if="conteudo.iniciado" class="concluido em-andamento">Em andamento</span>
                 </div>
                 <strong>{{ conteudo.titulo }}</strong>
                 <div class="conteudo-rodape">
@@ -395,6 +397,8 @@ function classeDificuldade(texto) {
 .conteudos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 16px; }
 .conteudo { display: flex; flex-direction: column; gap: 12px; padding: 16px; height: 100%; box-sizing: border-box; transition: transform 0.15s, box-shadow 0.15s; text-decoration: none; color: inherit; }
 .conteudo:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(18, 38, 26, 0.25); }
+.conteudo-capa { height: 110px; margin: -16px -16px 0; border-radius: 12px 12px 0 0; background-size: cover; background-position: center; background-color: #e5efe8; }
+.em-andamento { color: #92400e; }
 .conteudo-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .conteudo-topo .tag { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60%; }
 .concluido { display: inline-flex; align-items: center; gap: 4px; color: var(--verde-forte); font-size: 12px; font-weight: 600; white-space: nowrap; }

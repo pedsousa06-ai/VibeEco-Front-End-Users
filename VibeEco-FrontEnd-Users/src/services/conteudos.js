@@ -9,8 +9,19 @@ const paraConteudo = (item) => ({
   minutos: item.duracao_leitura,
   xp: item.qtde_xp,
   categoria: item.categoria || 'Sem categoria',
-  concluido: Boolean(item.concluido)
+  concluido: Boolean(item.concluido),
+  // vinculado ao usuário (já abriu o conteúdo) mas ainda não concluiu
+  iniciado: Boolean(item.iniciado) || Boolean(item.concluido),
+  anexos: (item.anexos ?? []).map((a) => ({ id: a.id_anexo, nome: a.nome_anexo, url: a.endereco_url }))
 })
+
+// Situação do conteúdo para o usuário: 'novo' | 'andamento' | 'concluido'
+export function situacaoDoConteudo(conteudo) {
+  if (conteudo.concluido) return 'concluido'
+  return conteudo.iniciado ? 'andamento' : 'novo'
+}
+
+export const ROTULO_SITUACAO = { novo: 'Novo', andamento: 'Em andamento', concluido: 'Concluído' }
 
 // GET /conteudoEducativo/usuario/:idUsuario - lista com o status de conclusão do usuário
 export async function listarConteudos() {

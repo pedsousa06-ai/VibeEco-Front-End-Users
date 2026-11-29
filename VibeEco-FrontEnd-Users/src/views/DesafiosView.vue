@@ -205,7 +205,7 @@ function pct(valor, total) {
           <div v-if="d.participando || d.concluido" class="medidor">
             <div class="medidor-topo">
               <span>Seu progresso</span>
-              <span>{{ d.progresso }}%</span>
+              <span>{{ d.aguardando ? 'Aguardando os demais' : d.progresso + '%' }}</span>
             </div>
             <div class="trilho">
               <div class="preenchido preenchido-meu" :style="{ width: d.progresso + '%' }"></div>

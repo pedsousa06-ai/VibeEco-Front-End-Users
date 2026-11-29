@@ -3,7 +3,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import Icone from '@/components/Icone.vue'
-import { estiloCapa, listarConteudos } from '@/services/conteudos'
+import { estiloCapa, listarConteudos, situacaoDoConteudo, ROTULO_SITUACAO } from '@/services/conteudos'
 
 const router = useRouter()
 
@@ -132,6 +132,10 @@ onMounted(async () => {
         >
           <span class="tag">{{ c.categoria }}</span>
 
+          <span class="situacao" :class="`situacao-${situacaoDoConteudo(c)}`">
+            {{ ROTULO_SITUACAO[situacaoDoConteudo(c)] }}
+          </span>
+
           <span
             v-if="c.concluido"
             class="check"
@@ -160,7 +164,7 @@ onMounted(async () => {
             :class="{ secundario: c.concluido }"
             @click="abrir(c.id)"
           >
-            {{ c.concluido ? 'Revisar conteúdo' : 'Iniciar conteúdo' }}
+            {{ c.concluido ? 'Revisar conteúdo' : c.iniciado ? 'Continuar conteúdo' : 'Iniciar conteúdo' }}
           </button>
         </div>
       </li>
@@ -403,4 +407,19 @@ onMounted(async () => {
     transition: none;
   }
 }
+.situacao {
+  position: absolute;
+  z-index: 2;
+  left: 12px;
+  bottom: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #fff;
+  color: #166534;
+}
+.situacao-andamento { background: #fef3c7; color: #92400e; }
+.situacao-concluido { background: #dcfce7; color: #166534; }
+.situacao-novo { background: #e0f2fe; color: #075985; }
 </style>
