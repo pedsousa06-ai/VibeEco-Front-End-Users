@@ -58,7 +58,7 @@ export function sincronizarUsuario(u) {
         iniciais: iniciaisDe(u.nome),
         nivel: u.numero_level != null ? `Nível ${u.numero_level} - ${u.nome_level}` : '',
         xp: u.xp,
-        xpProximoNivel: u.xp_proximo_level ?? u.xp,
+        xpProximoNivel: u.xp_proximo_level ?? null, // null = nível máximo
         mc: u.coins,
         matricula: u.matricula,
         nomePublico: u.nome_publico,

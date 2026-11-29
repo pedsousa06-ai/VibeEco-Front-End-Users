@@ -55,7 +55,7 @@ const perfil = computed(() => {
     inicias: iniciaisDe(u.nome_usuario ?? 'Lucas Oliveira'),
     nivel: `Nível ${u.nivel_atual ?? 1} - ${u.nome_level ?? 'Iniciante'}`,
     xp: u.xp_usuario ?? 0,
-    xpProximoNivel: u.xp_proximo_level ?? 500,
+    xpProximoNivel: u.xp_proximo_level ?? null, // null = nível máximo
     mc: u.coins_usuario ?? 0,
     progresso: Number(u.progresso_percentual) || 0,
   }
@@ -208,7 +208,7 @@ function classeDificuldade(texto) {
             <div class="barra-preenchimento" :style="{ width: (montado ? porcentagemNivel : 0) + '%' }"></div>
           </div>
           <small class="banner-xp">
-            {{ perfil.xp.toLocaleString('pt-BR') }} / {{ perfil.xpProximoNivel.toLocaleString('pt-BR') }} XP
+            {{ perfil.xp.toLocaleString('pt-BR') }}{{ perfil.xpProximoNivel != null ? ` / ${perfil.xpProximoNivel.toLocaleString('pt-BR')}` : '' }} XP{{ perfil.xpProximoNivel == null ? ' · nível máximo' : '' }}
           </small>
         </div>
       </section>
