@@ -464,31 +464,34 @@ function deslogar() {
   }
 }
 
-/* ---------- CELULAR E TABLET: menu vira gaveta ---------- */
+/* ---------- MENU HAMBÚRGUER: em qualquer tamanho de tela o menu é uma gaveta ---------- */
 .fundo-menu {
   position: fixed;
   inset: 0;
   z-index: 40;
   background: rgba(6, 30, 16, 0.5);
 }
+.lateral {
+  width: min(var(--largura-menu), 86vw);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.25s ease, visibility 0s linear 0.25s;
+  box-shadow: none;
+}
+.lateral.aberta {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.25s ease;
+  box-shadow: 8px 0 32px rgba(0, 0, 0, 0.35);
+}
+.fechar-menu,
+.botao-menu {
+  display: grid;
+}
+.principal {
+  margin-left: 0;
+}
 @media (max-width: 1000px) {
-  .lateral {
-    width: min(var(--largura-menu), 86vw);
-    transform: translateX(-100%);
-    transition: transform 0.25s ease;
-    box-shadow: none;
-  }
-  .lateral.aberta {
-    transform: none;
-    box-shadow: 8px 0 32px rgba(0, 0, 0, 0.35);
-  }
-  .fechar-menu,
-  .botao-menu {
-    display: grid;
-  }
-  .principal {
-    margin-left: 0;
-  }
   .topo {
     padding: 0 16px;
   }
